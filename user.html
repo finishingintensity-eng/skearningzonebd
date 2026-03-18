@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>skearningzonebd - Reward App</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+
+    <!-- ========================================== -->
+    <!--          MONETAG ADS BASE SCRIPT           -->
+    <!-- ========================================== -->
+    <script src='//libtl.com/sdk.js' data-zone='10678265' data-sdk='show_10678265'></script>
+    <!-- ========================================== -->
+</head>
+<body>
+<div class="app-container">
+    <div id="toast" class="toast"></div>
+
+    <!-- LOGIN PAGE -->
+    <div id="page-login" class="page active">
+        <div class="header" style="justify-content: center; margin-top: 50px;">
+            <div class="text-center">
+                <div class="app-logo"><i class="fa-solid fa-bolt"></i></div>
+                <h2 style="font-size: 24px; color: var(--text-main);">skearningzonebd</h2>
+                <p style="color: var(--text-muted);">User Panel</p>
+            </div>
+        </div>
+        <div style="margin-top: 40px;">
+            <div id="phone-section">
+                <input type="tel" id="phone" placeholder="Enter Phone Number" value="+880">
+                <button class="btn-main" id="send-otp">Send OTP</button>
+            </div>
+            <div id="otp-section" style="display: none;">
+                <p style="color:var(--primary); font-size:12px; text-align:center; margin-bottom:10px;">Demo OTP: 123456</p>
+                <input type="text" id="otp" placeholder="Enter 6-digit OTP">
+                <input type="text" id="ref-code-input" placeholder="Referral Code (Optional)">
+                <button class="btn-main" id="verify-otp">Verify & Login</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- DASHBOARD PAGE -->
+    <div id="page-dashboard" class="page">
+        <div class="header">
+            <div class="avatar"><i class="fa-solid fa-user"></i></div>
+            <h2>Home</h2>
+            <div class="icon-btn"><i class="fa-regular fa-bell"></i></div>
+        </div>
+        
+        <div class="hero-card">
+            <div class="content">
+                <h3>Earn Instantly</h3>
+                <span class="real-balance"><span class="coin-balance">0</span> 🪙</span>
+                <p>Start earning coins right away by completing quick tasks.</p>
+                <button class="btn-dark" onclick="navigate('withdraw')">Redeem Coins</button>
+            </div>
+        </div>
+        
+        <h3 class="section-title">Daily Rewards</h3>
+        <div class="reward-grid">
+            <div class="reward-item" onclick="showRewardedInterstitial(15)">
+                <div class="icon-circle" style="color: #F59E0B; background:#FEF3C7;"><i class="fa-solid fa-gift"></i></div>
+                <span>Daily Bonus</span>
+            </div>
+            <div class="reward-item" onclick="showRewardedPopup(5)">
+                <div class="icon-circle" style="color: #3B82F6; background:#DBEAFE;"><i class="fa-solid fa-rocket"></i></div>
+                <span>Ad Open</span>
+            </div>
+            <div class="reward-item" onclick="showRewardedInterstitial(10)">
+                <div class="icon-circle" style="color: #8B5CF6; background:#EDE9FE;"><i class="fa-solid fa-link"></i></div>
+                <span>Visit Ad</span>
+            </div>
+        </div>
+
+        <h3 class="section-title">More Earnings</h3>
+        <div class="earn-list">
+            <div class="earn-card" onclick="navigate('math')">
+                <div class="icon" style="color:#10B981; background:#D1FAE5;"><i class="fa-solid fa-calculator"></i></div>
+                <div class="details">
+                    <h4>Math Solve</h4>
+                    <p>Solve math & Earn coins</p>
+                </div>
+                <button class="btn-action" style="background: #10B981; color: #fff;">Play</button>
+            </div>
+
+            <div class="earn-card" onclick="navigate('quiz')">
+                <div class="icon" style="color:#8B5CF6; background:#EDE9FE;"><i class="fa-solid fa-brain"></i></div>
+                <div class="details">
+                    <h4>Play Quiz</h4>
+                    <p>Answer & Earn upto 10 coins</p>
+                </div>
+                <button class="btn-action" style="background: var(--primary); color: #fff;">Play</button>
+            </div>
+
+            <div class="earn-card" onclick="navigate('referral')">
+                <div class="icon" style="color:#F59E0B; background:#FEF3C7;"><i class="fa-solid fa-user-plus"></i></div>
+                <div class="details">
+                    <h4>Referral Invite</h4>
+                    <p>Earn 20 coins per invite</p>
+                </div>
+                <button class="btn-action" style="background: #1f2937; color: #fff;">Invite</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MATH SOLVE PAGE -->
+    <div id="page-math" class="page">
+        <div class="header">
+            <div class="icon-btn" onclick="navigate('dashboard')"><i class="fa-solid fa-chevron-left"></i></div>
+            <h2>Math Solve</h2><div style="width:40px;"></div>
+        </div>
+
+        <div class="quiz-container" id="math-box">
+            <p style="color:var(--text-muted); font-size:13px; margin-bottom:15px; text-align:center;">Solve correctly to watch an ad and earn 10 coins!</p>
+            <div class="quiz-question" id="math-question">...</div>
+            <input type="number" id="math-answer" placeholder="Your Answer" style="text-align: center; font-size: 20px; font-weight: bold;">
+            <button class="btn-main mt-2" onclick="submitMathAnswer()">Submit Answer</button>
+        </div>
+        
+        <div class="hero-card mt-2" id="math-result" style="display:none; flex-direction: column; text-align: center; gap: 10px;">
+            <i class="fa-solid fa-circle-check" style="font-size: 50px; color: #fff;"></i>
+            <h3>Correct Answer!</h3>
+            <p>Watch an ad to claim your reward.</p>
+            <button class="btn-dark mt-2" onclick="showRewardedInterstitial(10)">
+                <i class="fa-solid fa-rectangle-ad"></i> View Ad & Claim
+            </button>
+        </div>
+    </div>
+
+    <!-- QUIZ PAGE -->
+    <div id="page-quiz" class="page">
+        <div class="header">
+            <div class="icon-btn" onclick="navigate('dashboard')"><i class="fa-solid fa-chevron-left"></i></div>
+            <h2>Daily Quiz</h2><div style="width:40px;"></div>
+        </div>
+
+        <div class="quiz-container" id="quiz-box">
+            <p style="color:var(--primary); font-size:13px; font-weight: bold; margin-bottom:10px;">Question <span id="q-num">1</span>/5</p>
+            <div class="quiz-question" id="q-text" style="font-size: 18px;">Loading...</div>
+            <div id="quiz-options"></div>
+            <button class="btn-main mt-2" id="btn-quiz-next" style="display:none;">Next Question</button>
+        </div>
+        
+        <div class="hero-card mt-2" id="quiz-result" style="display:none; flex-direction: column; text-align: center; gap: 10px;">
+            <i class="fa-solid fa-trophy" style="font-size: 50px; color: #FFD700;"></i>
+            <h3>Quiz Completed!</h3>
+            <p>You scored <span id="quiz-score-display" style="font-weight:bold; font-size:20px;"></span> out of 5</p>
+            <button class="btn-dark mt-2" onclick="showRewardedInterstitial(15)">
+                <i class="fa-solid fa-rectangle-ad"></i> Claim Reward & View Ad
+            </button>
+        </div>
+    </div>
+
+    <!-- PROFILE PAGE -->
+    <div id="page-profile" class="page">
+        <div class="header">
+            <div class="icon-btn" onclick="navigate('dashboard')"><i class="fa-solid fa-chevron-left"></i></div>
+            <h2>Profile</h2><div style="width:40px;"></div>
+        </div>
+        <div class="profile-header text-center" style="padding: 20px 0;">
+            <div class="app-logo" style="margin: 0 auto 10px; border-radius: 50%;"><i class="fa-solid fa-user"></i></div>
+            <h3 id="profile-phone" style="color: var(--text-main);">+880...</h3>
+            <p style="color: var(--text-muted); margin-top: 5px;">Total Earned: <span id="total-earned" style="color:var(--primary);font-weight:bold;">0</span> 🪙</p>
+        </div>
+        <div class="settings-card">
+            <div class="settings-item" onclick="navigate('referral')"><i class="fa-solid fa-user-group" style="color:var(--primary); width: 25px;"></i> My Referrals</div>
+            <div class="settings-item" onclick="navigate('withdraw')"><i class="fa-solid fa-file-invoice-dollar" style="color:#10B981; width: 25px;"></i> Withdraw</div>
+            <div class="settings-item" id="logout-btn" style="color:var(--danger);"><i class="fa-solid fa-arrow-right-from-bracket" style="width: 25px;"></i> Logout</div>
+        </div>
+    </div>
+
+    <!-- REFERRAL PAGE -->
+    <div id="page-referral" class="page">
+        <div class="header">
+            <div class="icon-btn" onclick="navigate('profile')"><i class="fa-solid fa-chevron-left"></i></div>
+            <h2>Invite Friends</h2><div style="width:40px;"></div>
+        </div>
+        <div class="quiz-container text-center" style="border: 2px dashed var(--primary); padding: 40px 20px;">
+            <i class="fa-solid fa-qrcode" style="font-size: 60px; color: var(--text-main); margin-bottom: 20px;"></i>
+            <h3 id="ref-code-display" style="font-size:28px; letter-spacing: 3px; color: var(--primary); margin-bottom: 10px;">LOADING...</h3>
+            <p style="color:var(--text-muted); margin-bottom: 20px;">Share this code with your friends and get 20 coins when they join!</p>
+            <button class="btn-main" id="btn-copy-ref">Copy Code</button>
+        </div>
+    </div>
+
+    <!-- WITHDRAW PAGE -->
+    <div id="page-withdraw" class="page">
+        <div class="header">
+            <div class="icon-btn" onclick="navigate('dashboard')"><i class="fa-solid fa-chevron-left"></i></div>
+            <h2>Redeem</h2><div style="width:40px;"></div>
+        </div>
+        <div class="quiz-container">
+            <p style="text-align: center; color: var(--text-muted); margin-bottom: 15px;">Available Balance: <strong class="coin-balance" style="color: var(--primary);">0</strong> 🪙</p>
+            <select id="wd-method">
+                <option value="bKash">bKash</option>
+                <option value="Nagad">Nagad</option>
+                <option value="Mobile Recharge">Mobile Recharge</option>
+            </select>
+            <input type="tel" id="wd-number" placeholder="Account Number">
+            <input type="number" id="wd-coins" placeholder="Amount (Min 1000 Coins)">
+            <button class="btn-main mt-2" id="btn-withdraw">Submit Request</button>
+        </div>
+        
+        <h3 class="section-title">History</h3>
+        <div id="wd-history" class="earn-list"></div>
+    </div>
+
+    <!-- BOTTOM NAV -->
+    <div id="bottom-nav" style="display: none;">
+        <a id="nav-dashboard" class="active" onclick="navigate('dashboard')"><i class="fa-solid fa-house"></i></a>
+        <a id="nav-withdraw" onclick="navigate('withdraw')"><i class="fa-solid fa-wallet"></i></a>
+        <a id="nav-profile" onclick="navigate('profile')"><i class="fa-solid fa-user"></i></a>
+    </div>
+
+</div>
+
+<!-- ========================================== -->
+<!--     MONETAG AD FUNCTIONS & INITIALIZATION    -->
+<!-- ========================================== -->
+<script>
+    // 1. In-App Interstitial Setup (Runs Automatically in background)
+    document.addEventListener("DOMContentLoaded", function() {
+        setTimeout(() => {
+            if (typeof show_10678265 === 'function') {
+                show_10678265({
+                  type: 'inApp',
+                  inAppSettings: {
+                    frequency: 2, capping: 0.1, interval: 30, timeout: 5, everyPage: false
+                  }
+                });
+            }
+        }, 1500);
+    });
+
+    // 2. Rewarded Interstitial Function (For Math, Quiz, Daily Bonus)
+    function showRewardedInterstitial(rewardAmount) {
+        if (typeof show_10678265 === 'function') {
+            show_10678265().then(() => {
+                // Add Coins automatically after full ad watch
+                addCoins(rewardAmount); 
+                navigate('dashboard'); 
+            }).catch(e => {
+                console.error("Ad failed or closed.", e);
+            });
+        } else {
+            alert("Ads are currently loading... Please check your internet and try again.");
+        }
+    }
+
+    // 3. Rewarded Pop-up Function (For Ad Open Button)
+    function showRewardedPopup(rewardAmount) {
+        if (typeof show_10678265 === 'function') {
+            show_10678265('pop').then(() => {
+                // Add Coins automatically
+                addCoins(rewardAmount);
+            }).catch(e => {
+                console.error("Pop-up Ad error:", e);
+            });
+        } else {
+            alert("Ads are currently loading... Please wait a few seconds.");
+        }
+    }
+</script>
+
+<script src="app.js"></script>
+</body>
+</html>
